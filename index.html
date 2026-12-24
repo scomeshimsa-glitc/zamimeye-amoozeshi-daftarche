@@ -25,7 +25,8 @@ p{margin:.25rem .5rem;color:var(--muted)}
 input{flex:1;min-width:0;accent-color:var(--gold)}
 time{font-size:.85rem;color:var(--muted);min-width:2.8rem}
 video{width:100%;border-radius:.5rem;margin-top:.5rem}
-.media-note{margin:.65rem .5rem .25rem;padding:.45rem .7rem;border-radius:1rem;background:#d99a1e22;color:var(--muted);font-size:.88rem}
+.media-note{display:none;margin:.65rem .5rem .25rem;padding:.45rem .7rem;border-radius:1rem;background:#d99a1e22;color:var(--muted);font-size:.88rem}
+.media-note.show{display:block}
 .download{display:inline-flex;align-items:center;gap:.35rem;margin:.65rem auto 0;padding:.45rem .9rem;border:1px solid var(--gold);border-radius:1.5rem;color:var(--fg);text-decoration:none;font-weight:700}
 .download:hover{background:var(--gold);color:#fff}
 .fail{font-weight:700;color:var(--fg)}
@@ -126,8 +127,11 @@ groups.forEach(g => {
     const m = a.querySelector("audio,video");
     if (!m) return;
     const fail = () => a.querySelector(".fail").textContent = "فایل باز نشد. اینترنت رو بررسی کن و صفحه رو دوباره باز کن.";
+    const note = a.querySelector(".media-note");
+    let noteTimer;
+    const showNote = () => { if (!note) return; note.classList.add("show"); clearTimeout(noteTimer); noteTimer = setTimeout(() => note.classList.remove("show"), 3500); };
     m.onerror = fail;
-    m.addEventListener("play", () => { a.classList.add("playing"); document.querySelectorAll("audio,video").forEach(o => o !== m && o.pause()); });
+    m.addEventListener("play", () => { showNote(); a.classList.add("playing"); document.querySelectorAll("audio,video").forEach(o => o !== m && o.pause()); });
     m.addEventListener("pause", () => a.classList.remove("playing"));
     if (!it.audio) return;
     const b = a.querySelector("button"), r = a.querySelector("input"), t = a.querySelector("time");
