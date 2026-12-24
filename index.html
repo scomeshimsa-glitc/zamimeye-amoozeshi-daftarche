@@ -25,6 +25,9 @@ p{margin:.25rem .5rem;color:var(--muted)}
 input{flex:1;min-width:0;accent-color:var(--gold)}
 time{font-size:.85rem;color:var(--muted);min-width:2.8rem}
 video{width:100%;border-radius:.5rem;margin-top:.5rem}
+.media-note{margin:.65rem .5rem .25rem;padding:.45rem .7rem;border-radius:1rem;background:#d99a1e22;color:var(--muted);font-size:.88rem}
+.download{display:inline-flex;align-items:center;gap:.35rem;margin:.65rem auto 0;padding:.45rem .9rem;border:1px solid var(--gold);border-radius:1.5rem;color:var(--fg);text-decoration:none;font-weight:700}
+.download:hover{background:var(--gold);color:#fff}
 .fail{font-weight:700;color:var(--fg)}
 footer{text-align:center;color:var(--muted);direction:ltr}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -116,8 +119,8 @@ groups.forEach(g => {
     const a = document.createElement("article");
     a.id = it.id; a.className = "wait"; a.style.setProperty("--c", g.color);
     a.innerHTML = `<svg class="scene" viewBox="0 0 120 80" aria-hidden="true">${scenes[it.id]}</svg><h3>${it.title}</h3>` +
-      (it.video ? `<video controls playsinline preload="metadata" src="${it.video}"></video>` : "") +
-      (it.audio ? `<div class="player"><button aria-label="پخش ${it.title}">▶</button><input type="range" value="0" max="100" step="any" aria-label="جابه‌جایی در ${it.title}"><time>۰:۰۰</time></div><audio preload="none" src="${it.audio}"></audio>` : "") +
+      (it.video ? `<p class="media-note">توجه: لطفاً برای بارگذاری و پخش ویدئو چند لحظه صبر کنید.</p><video controls playsinline preload="metadata" src="${it.video}"></video><a class="download" href="${it.video}" download>⇩ دانلود ویدئو</a>` : "") +
+      (it.audio ? `<p class="media-note">توجه: لطفاً برای بارگذاری و پخش صدا چند لحظه صبر کنید.</p><div class="player"><button aria-label="پخش ${it.title}">▶</button><input type="range" value="0" max="100" step="any" aria-label="جابه‌جایی در ${it.title}"><time>۰:۰۰</time></div><audio preload="none" src="${it.audio}"></audio><a class="download" href="${it.audio}" download>⇩ دانلود فایل صوتی</a>` : "") +
       (it.text ? `<p>${it.text}</p>` : "") + `<p class="fail" role="status"></p>`;
     line.appendChild(a); watch.observe(a);
     const m = a.querySelector("audio,video");
